@@ -195,7 +195,7 @@ h2.script{font-weight:400;font-size:58px;margin-bottom:8px}
     <div class="falta script r d3" id="falta">solo haces falta tú</div>
     <div class="orn r d3"><i></i><b></b><i></i></div>
     <div class="fecha r d3">Miércoles 30 de diciembre</div>
-    <div class="caps r d3" style="margin:6px 0 22px;color:#e2d7b8">Llegada a las 2:00 pm</div>
+    <div class="caps r d3" style="margin:6px 0 22px;color:#e2d7b8" id="llegada">Llegada a las 2:00 pm</div>
     <h3 class="r d3">Hotel Grand Park</h3>
     <div class="caps r d4" style="margin-top:8px;color:#e2d7b8">Bogotá</div>
     <div class="hoteli" id="hotelInv"></div>
@@ -227,6 +227,7 @@ h2.script{font-weight:400;font-size:58px;margin-bottom:8px}
 // ---------- Datos ----------
 const q = new URLSearchParams(location.search);
 const SARAY = q.get('v') === 'saray';   // versión para la quinceañera
+const NOCHE = !SARAY && q.get('plan') === 'noche';   // invitado que llega a las 5 y solo va a la fiesta
 const PARA = SARAY ? 'Saray' : (q.get('para') || '').slice(0, 40);
 const DIA1 = SARAY ? [
   ['2:00 pm', 'Bienvenida al hotel', 'Hotel Grand Park', 'campana'],
@@ -236,6 +237,10 @@ const DIA1 = SARAY ? [
   'FIESTA',
   ['10:00 – 10:30 pm', 'De vuelta al hotel', '', 'luna'],
   ['10:30 pm – 12:00 am', 'Cóctel en el hotel', '', 'copa'],
+] : NOCHE ? [
+  ['5:00 pm', 'Llegada al hotel', 'Hotel Grand Park', 'campana'],
+  ['7:00 – 8:00 pm', 'Traslado especial al restaurante', 'El destino es sorpresa', 'coche'],
+  'FIESTA',
 ] : [
   ['2:00 pm', 'Llegada al hotel', 'Hotel Grand Park', 'campana'],
   ['2:00 – 5:00 pm', 'Spa y zonas húmedas', 'Tiempo para descansar', 'gota'],
@@ -268,6 +273,8 @@ if (SARAY) {
   $('finP').innerHTML = 'Quince años se cumplen una sola vez.<br>Disfruta cada minuto, Sari.';
 }
 
+if (NOCHE) $('llegada').textContent = 'Llegada a las 5:00 pm';
+
 // ---------- Itinerario ----------
 const ICO = {
   campana: 'M4 18h16M6 18a6 6 0 0 1 12 0M12 12V9.5M10 9.5h4',
@@ -283,7 +290,7 @@ const ICO = {
 const paso = ([h, t, n, ic]) => `<div class="paso"><span class="ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="${ICO[ic]}"/></svg></span><div><span class="h">${h}</span><span class="t">${t}${n ? `<em>${n}</em>` : ''}</span></div></div>`;
 $('pasos').innerHTML = DIA1.map(x => x === 'FIESTA'
   ? `<div class="fiesta">${[[8,12],[88,18],[14,76],[82,70],[50,6]].map(([x,y],i)=>`<svg class="ch" style="left:${x}%;top:${y}%;animation-delay:${i*.45}s" viewBox="0 0 16 16"><path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z" fill="#eadcb0"/></svg>`).join('')}<div class="caps">8:00 – 10:00 pm</div><div class="script">La Fiesta</div><div class="caps">${SARAY ? 'La celebración de tus quince años' : 'Celebración de sus quince años'}</div></div>`
-  : paso(x)).join('') + `<div class="script dia r">la mañana siguiente<span class="caps" style="display:block;font-size:15px;color:#7a5f22;margin-top:8px">Jueves 31 de diciembre</span></div>` + DIA2.map(paso).join('');
+  : paso(x)).join('') + (NOCHE ? '' : `<div class="script dia r">la mañana siguiente<span class="caps" style="display:block;font-size:15px;color:#7a5f22;margin-top:8px">Jueves 31 de diciembre</span></div>` + DIA2.map(paso).join(''));
 
 // ---------- Nombre letra a letra ----------
 $('nombre').innerHTML = [...'Saray'].map((c, i) => `<span style="transition-delay:${.25 + i * .14}s">${c}</span>`).join('');
