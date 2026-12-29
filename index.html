@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Los quince de Saray</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Los quince de Saray">
+<meta property="og:description" content="Tienes una invitación. Toca para abrir el sobre.">
+<meta property="og:image" content="https://nicolas-vatel.github.io/quince-saray/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#34412a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#efe6d3;--papel2:#e6dabf;--tinta:#2b241a;--sepia:#6f5a2c;--oro:#a98a4f;--verde:#4b5a3a;--verde2:#34412a;--lacre:#ece5d6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.cerrado{overflow:hidden;height:100vh}
+.caps{font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:.2em;font-size:.84em;font-weight:500}
+.script{font-family:'Pinyon Script',cursive;color:var(--oro);line-height:1.1}
+main{max-width:560px;margin:0 auto;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.5;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Sobre ---------- */
+.sobre{position:fixed;inset:0;z-index:20;background:var(--verde2);perspective:1700px;overflow:hidden;transition:opacity .9s ease 3.1s,visibility 0s linear 4s}
+.solapa{position:absolute;inset:0;filter:drop-shadow(0 5px 9px rgba(0,0,0,.5))}
+.solapa i{position:absolute;inset:0;background:var(--pat,none) center/cover,var(--verde)}
+.s-izq i{clip-path:polygon(0 0,51% 50%,0 100%);filter:brightness(.93)}
+.s-der i{clip-path:polygon(100% 0,49% 50%,100% 100%);filter:brightness(.97)}
+.s-aba i{clip-path:polygon(0 100%,50% 47%,100% 100%);filter:brightness(1.04)}
+.s-arr{transform-origin:50% 0;transition:transform 1.3s cubic-bezier(.6,.05,.3,1) .55s;z-index:3}
+.s-arr i{clip-path:polygon(0 0,100% 0,50% 53%)}
+.carta{position:absolute;left:7%;right:7%;top:9%;bottom:9%;background:linear-gradient(170deg,#f4ecdb,var(--papel2));border-radius:4px;box-shadow:0 0 30px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16vh;
+ transition:transform 1.2s cubic-bezier(.5,0,.2,1) 1.7s,inset 1.1s ease 2.3s,border-radius 1s ease 2.3s}
+.carta .caps{color:var(--sepia)}
+.sello{position:absolute;left:50%;top:50%;width:148px;height:148px;margin:-74px 0 0 -74px;z-index:4;border:0;cursor:pointer;
+ border-radius:47% 53% 52% 48%/52% 47% 53% 48%;background:radial-gradient(circle at 34% 28%,#fffaf0 0%,var(--lacre) 38%,#cfc5b0 100%);
+ box-shadow:0 10px 18px rgba(0,0,0,.5),inset 0 -6px 10px rgba(120,105,80,.35),inset 0 5px 8px rgba(255,255,255,.8);
+ transition:transform .6s cubic-bezier(.6,-.3,.7,.4),opacity .5s ease .15s;animation:late 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.sello:before{content:"";position:absolute;inset:17px;border-radius:50%;box-shadow:inset 0 3px 6px rgba(110,95,70,.55),inset 0 -2px 3px rgba(255,255,255,.9),0 1px 1px rgba(255,255,255,.7)}
+.sello span{position:relative;font-family:'Cinzel',serif;font-size:62px;color:#d9cfba;text-shadow:-1px -1.5px 1px rgba(110,95,70,.7),1px 1.5px 1px #fff}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.toca{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;z-index:4;color:#e9e2cf;transition:opacity .4s;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.toca b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:40px;letter-spacing:0;text-transform:none;margin-bottom:6px}
+.abierto .sello{transform:scale(.3) rotate(25deg);opacity:0;animation:none}
+.abierto .toca{opacity:0}
+.abierto .s-arr{transform:rotateX(-178deg)}
+.abierto .carta{transform:translateY(-6%);inset:0;border-radius:0;z-index:6}
+.abierto.sobre{opacity:0;visibility:hidden}
+
+/* ---------- Secciones ---------- */
+section{position:relative;padding:92px 34px;text-align:center}
+.r{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.r.v{opacity:1;transform:none}
+.r.d1{transition-delay:.15s}.r.d2{transition-delay:.3s}.r.d3{transition-delay:.45s}.r.d4{transition-delay:.6s}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0}
+.orn i{width:84px;height:1px;background:var(--oro)}
+.orn b{width:7px;height:7px;background:var(--oro);transform:rotate(45deg)}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:60px}
+.marco{position:absolute;inset:16px;border:1px solid var(--oro);pointer-events:none;opacity:.7}
+.marco:after{content:"";position:absolute;inset:6px;border:1px solid var(--oro);opacity:.5}
+.cresta{width:128px;height:128px;position:relative;margin-bottom:26px}
+.cresta span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:50px;color:var(--sepia)}
+.nombre{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(52px,17vw,100px);letter-spacing:.1em;text-indent:.1em;white-space:nowrap;line-height:1;margin:14px 0 6px;color:#2c261c}
+.nombre span{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.listo .nombre span{opacity:1;transform:none}
+.hero .script{font-size:40px;color:#8f7136}
+.baja{position:absolute;bottom:38px;left:0;right:0;color:var(--sepia);animation:baja 2.2s ease-in-out infinite}
+@keyframes baja{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+
+h2.script{font-weight:400;font-size:58px;margin-bottom:8px}
+.historia p{max-width:430px;margin:0 auto 20px;font-size:23px}
+.historia p:first-letter{font-family:'Cinzel',serif}
+.foto{width:230px;height:300px;margin:34px auto 38px;border-radius:115px 115px 4px 4px;border:1px solid var(--oro);padding:8px}
+.foto div{width:100%;height:100%;border-radius:108px 108px 2px 2px;background:linear-gradient(160deg,#ded2b6,#cbbd9c) center/cover;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:74px;color:rgba(255,255,255,.55)}
+
+.invita{background:linear-gradient(rgba(38,48,28,.62),rgba(38,48,28,.62)),var(--pat,none) center/cover,var(--verde);color:#efe8d6;padding:110px 34px;margin:30px 0}
+.invita:before,.invita:after{content:"";position:absolute;left:0;right:0;height:26px;background:linear-gradient(rgba(0,0,0,.3),transparent)}
+.invita:before{top:0}.invita:after{bottom:0;transform:scaleY(-1)}
+.invita .script{color:#e7d9ae;font-size:46px}
+.invita .inv{font-family:'Cinzel',serif;font-size:30px;letter-spacing:.16em;text-transform:uppercase;margin:6px 0 4px}
+.invita .orn i,.invita .orn b{background:#d8c692}
+.falta{font-size:54px!important;margin-top:18px;color:#f0e2b6!important}
+.historia{padding-top:110px;padding-bottom:110px}
+.invita h3{font-family:'Cinzel',serif;font-weight:400;font-size:27px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+.invita p{font-style:italic;font-size:26px;color:#f7f1e0;max-width:400px;margin:0 auto}
+
+.prog{padding-bottom:60px}
+.linea{position:relative;margin-top:44px;padding:6px 0 10px}
+.linea:before{content:"";position:absolute;left:27px;top:0;bottom:0;width:1px;background:rgba(139,118,73,.25)}
+.linea .trazo{position:absolute;left:27px;top:0;width:1px;height:0;background:var(--oro);margin-left:0;box-shadow:0 0 0 .5px var(--oro)}
+.paso{position:relative;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;margin:0 0 30px;text-align:left}
+.paso .h{display:block;font-family:'Cinzel',serif;font-weight:500;font-size:15px;letter-spacing:.14em;color:#7a5f22;text-transform:uppercase;margin-bottom:2px}
+.paso .p{width:11px;height:11px;margin:0 auto;background:var(--papel);border:1px solid var(--oro);transform:rotate(45deg) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .2s}
+.paso.v .p{transform:rotate(45deg) scale(1)}
+.paso .t{display:block;font-family:'Cinzel',serif;font-weight:500;font-size:20px;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:#231d14}
+.paso .t em{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;font-style:italic;letter-spacing:0;text-transform:none;color:#5d4d2b}
+.paso .h,.paso .t{opacity:0;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.paso .h{transform:translateX(22px)}.paso .t{transform:translateX(22px);transition-delay:.12s}
+.paso.v .h,.paso.v .t{opacity:1;transform:none}
+.fiesta{position:relative;z-index:1;margin:8px -10px 40px;padding:38px 18px 36px;text-align:center;background:linear-gradient(rgba(38,48,28,.6),rgba(38,48,28,.6)),var(--pat,none) center/cover,var(--verde);color:#efe8d6;border-radius:3px;box-shadow:0 18px 34px rgba(40,45,25,.35);transform:scale(.92);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
+.fiesta.v{transform:none;opacity:1}
+.fiesta:before{content:"";position:absolute;inset:8px;border:1px solid rgba(231,217,174,.6)}
+.fiesta .script{font-size:74px;color:#eadcb0}
+.fiesta .caps{color:#f5eeda;font-size:15px}
+.dia{position:relative;z-index:1;background:var(--papel);display:block;padding:10px 0;margin:6px 0 26px;font-size:46px;text-align:center}
+
+.fin{padding:70px 34px 120px}
+.fin p{font-style:italic;font-size:26px;max-width:400px;margin:0 auto}
+.lacre2{width:108px;height:108px;margin:34px auto 0;border-radius:47% 53% 52% 48%/52% 47% 53% 48%;background:radial-gradient(circle at 34% 28%,#8a9a66,#56653f 45%,#36432a);box-shadow:0 8px 14px rgba(40,40,20,.4),inset 0 -5px 8px rgba(0,0,0,.3),inset 0 4px 6px rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:44px;color:#4a5836;text-shadow:-1px -1px 1px rgba(0,0,0,.45),1px 1px 1px rgba(255,255,255,.3)}
+.dib path,.dibh path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease}
+.dib.v path,.hero.listo .dibh path{stroke-dashoffset:0}
+.esq{position:absolute;width:92px;height:92px;opacity:.75}
+.esq.a{left:24px;top:24px}.esq.b{right:24px;top:24px;transform:scaleX(-1)}.esq.c{left:24px;bottom:24px;transform:scaleY(-1)}.esq.d{right:24px;bottom:24px;transform:scale(-1)}
+.esq path{stroke:var(--oro);stroke-width:1.1;transition-duration:2.4s;transition-delay:.4s}
+.hotelh{width:100%;max-width:440px;margin:26px auto 0;opacity:.78}
+.hotelh svg,.hoteli svg{width:100%;height:auto;display:block}
+.hoteli{max-width:400px;margin:30px auto 0;opacity:.9}
+.polvo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.polvo i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#c9a55c;opacity:0;animation:sube linear infinite}
+@keyframes sube{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translateY(-90vh) translateX(30px) scale(1.2);opacity:0}}
+.dress{padding-top:40px}
+.dc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.dc>div{border:1px solid var(--oro);border-radius:140px 140px 4px 4px;padding:34px 10px 26px;background:rgba(255,252,243,.45)}
+.dc svg{width:74px;height:74px;display:block;margin:0 auto 12px}
+.dc svg path{stroke:#5d4a22;stroke-width:1.3;transition-duration:2.4s;transition-delay:.4s}
+.dc b{display:block;font-family:'Cinzel',serif;font-weight:500;font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:#231d14}
+.dc span{display:block;font-size:22px;font-style:italic;line-height:1.3;margin-top:6px;color:#3d3220}
+@keyframes estampa{0%{transform:scale(2.6) rotate(-20deg);opacity:0}55%{transform:scale(.88) rotate(5deg);opacity:1}78%{transform:scale(1.07) rotate(-2deg);opacity:1}100%{transform:none;opacity:1}}
+.lacre2.r{transform:none;transition:none}
+.lacre2.v{animation:estampa .95s cubic-bezier(.3,.9,.4,1) .35s both}
+.lacre2.oro{margin:0 auto 30px;background:radial-gradient(circle at 34% 28%,#f0d594,#b98f48 45%,#7b5a24);color:#8c6a2e;text-shadow:-1px -1px 1px rgba(80,50,10,.6),1px 1px 1px rgba(255,235,180,.6)}
+.lacre2:before{content:"";position:absolute;width:74px;height:74px;border-radius:50%;box-shadow:inset 0 2px 4px rgba(0,0,0,.35),inset 0 -1px 2px rgba(255,255,255,.35)}
+.lacre2{position:relative}
+.paso .ic{width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--papel);border:1px solid var(--oro);display:flex;align-items:center;justify-content:center;transform:scale(0) rotate(-40deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1) .15s;position:relative;z-index:1}
+.paso.v .ic{transform:none}
+.paso .ic svg{width:30px;height:30px}
+.paso .ic path{fill:none;stroke:#5d4a22;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .6s}
+.paso.v .ic path{stroke-dashoffset:0}
+.fiesta .ch{position:absolute;width:16px;height:16px;opacity:0}
+.fiesta.v .ch{animation:brilla 2.4s ease-in-out infinite}
+@keyframes brilla{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body class="cerrado">
+
+<div class="sobre" id="sobre">
+  <div class="carta"><span class="caps">Los quince años de</span><div class="script" style="font-size:64px;margin-top:10px">Saray</div></div>
+  <div class="solapa s-izq"><i></i></div>
+  <div class="solapa s-der"><i></i></div>
+  <div class="solapa s-aba"><i></i></div>
+  <div class="solapa s-arr"><i></i></div>
+  <button class="sello" id="sello" aria-label="Abrir la invitación"><span>S</span></button>
+  <div class="toca caps"><b id="paraSobre"></b>Toca el sello para abrir</div>
+</div>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="marco"></div><div class="polvo" id="polvo"></div><span id="esquinas"></span>
+    <div class="cresta" id="cresta"><span>XV</span></div>
+    <div class="caps" style="color:var(--sepia)" id="heroLab">Los quince años de</div>
+    <h1 class="nombre" id="nombre">Saray</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <div class="script">una historia que apenas comienza</div>
+    <div class="hotelh" id="hotelHero"></div>
+    <div class="baja caps">Desliza<br>⌄</div>
+  </section>
+
+  <section class="historia" id="histo">
+    <h2 class="script r">Su historia</h2>
+    <div class="orn r"><i></i><b></b><i></i></div>
+    <!-- TEXTO PROVISIONAL: cambiar por la historia real de Saray -->
+    <p class="r">Hace quince años llegó Saray y, desde ese día, la casa se llenó de risas, de preguntas y de sueños.</p>
+    <p class="r">La vimos dar sus primeros pasos, crecer, aprender y convertirse, casi sin darnos cuenta, en la joven que es hoy.</p>
+    <p class="r">Ahora empieza un capítulo nuevo, y queremos abrirlo rodeados de las personas que más la quieren.</p>
+  </section>
+
+  <section class="invita">
+    <div class="lacre2 oro r">S</div>
+    <div id="paraBloque">
+      <div class="script r" id="paraLab">con cariño para</div>
+      <div class="inv r d1" id="para"></div>
+      <div class="orn r d2"><i></i><b></b><i></i></div>
+    </div>
+    <p class="r d2" id="invP">Te invitamos a celebrar con nosotros<br>los quince años de Saray</p>
+    <div class="falta script r d3" id="falta">solo haces falta tú</div>
+    <div class="orn r d3"><i></i><b></b><i></i></div>
+    <h3 class="r d3">Hotel Grand Park</h3>
+    <div class="caps r d4" style="margin-top:8px;color:#e2d7b8">Bogotá</div>
+    <div class="hoteli" id="hotelInv"></div>
+  </section>
+
+  <section class="prog">
+    <h2 class="script r">El itinerario</h2>
+    <div class="caps r" style="color:var(--sepia)" id="progSub">Así será el gran día</div>
+    <div class="linea" id="linea"><div class="trazo" id="trazo"></div><div id="pasos"></div></div>
+  </section>
+
+  <section class="dress">
+    <h2 class="script r">Código de vestir</h2>
+    <div class="caps r" style="color:#7a5f22">Etiqueta de gala</div>
+    <div class="dc">
+      <div class="r d1"><svg class="dib" viewBox="0 0 64 64"><path pathLength="1" d="M25 5v9M39 5v9M25 14c4 4 10 4 14 0c0 6-2 9-4 12c7 10 11 20 13 33H16c2-13 6-23 13-33c-2-3-4-6-4-12zM29 26h6M22 50c7 3 13 3 20 0"/></svg><b>Ellas</b><span>Vestido largo<br>de gala</span></div>
+      <div class="r d2"><svg class="dib" viewBox="0 0 64 64"><path pathLength="1" d="M32 14l-11-6v12zM32 14l11-6v12zM30 12h4v4h-4zM21 26l11 12l11-12M32 38v21M13 59V32l9-8M51 59V32l-9-8M32 44h.1M32 51h.1M38 40h7"/></svg><b>Ellos</b><span>Frac o traje<br>con corbata</span></div>
+    </div>
+  </section>
+
+  <section class="fin">
+    <div class="orn r"><i></i><b></b><i></i></div>
+    <p class="r" id="finP">Quince años se cumplen una sola vez.<br>Gracias por acompañarnos en esta noche.</p>
+    <div class="lacre2 r d1">S</div>
+  </section>
+</main>
+
+<script>
+// ---------- Datos ----------
+const q = new URLSearchParams(location.search);
+const SARAY = q.get('v') === 'saray';   // versión para la quinceañera
+const PARA = SARAY ? 'Saray' : (q.get('para') || '').slice(0, 40);
+const LIMO = SARAY || q.get('limo') === '1';
+const DIA1 = [
+  ['2:00 pm', 'Llegada al hotel', 'Hotel Grand Park', 'campana'],
+  ['2:00 – 5:00 pm', 'Spa y zonas húmedas', 'Tiempo para descansar', 'gota'],
+  ['5:00 – 7:00 pm', 'Arreglo personal', 'En la habitación', 'espejo'],
+  ['7:00 – 8:00 pm', LIMO ? 'Traslado en limusina' : 'Traslado especial', 'El destino es sorpresa', 'coche'],
+  'FIESTA',
+  ['10:00 – 10:30 pm', 'De vuelta al hotel', '', 'luna'],
+  ['10:30 pm – 12:00 am', 'Cóctel en el hotel', '', 'copa'],
+];
+const DIA2 = [
+  ['8:00 – 9:00 am', 'Desayuno familiar', '', 'taza'],
+  ['9:00 am – 12:00 m', 'Zonas húmedas', 'Para cerrar con calma', 'olas'],
+];
+
+// ---------- Personalización ----------
+const $ = id => document.getElementById(id);
+if (PARA) { $('para').textContent = PARA; $('paraSobre').textContent = 'Para ' + PARA; }
+else { $('paraBloque').style.display = 'none'; }
+if (SARAY) {
+  // TEXTO PROVISIONAL de la versión de Saray: ajustar con las palabras de su papá
+  $('heroLab').textContent = 'Tus quince años';
+  $('histo').innerHTML = `<h2 class="script r">Para ti, Sari</h2><div class="orn r"><i></i><b></b><i></i></div>
+    <p class="r">Sari, tu papá quiere celebrarte.</p>
+    <p class="r">Hace quince años llegaste a su vida y desde entonces no ha dejado de sentirse orgulloso de ti.</p>
+    <p class="r">Por eso preparó, con mucho amor y en secreto, un día entero pensado solo para ti. Aquí te lo cuenta todo.</p>`;
+  $('paraLab').textContent = 'de tu papá para';
+  $('invP').innerHTML = 'Este día es tuyo.<br>Vamos a celebrar tus quince años';
+  $('falta').textContent = 'y la invitada de honor eres tú';
+  $('progSub').textContent = 'Así será tu gran día';
+  $('finP').innerHTML = 'Quince años se cumplen una sola vez.<br>Disfruta cada minuto, Sari.';
+}
+
+// ---------- Itinerario ----------
+const ICO = {
+  campana: 'M4 18h16M6 18a6 6 0 0 1 12 0M12 12V9.5M10 9.5h4',
+  gota: 'M12 3.5c4 5 5.5 8 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 11.5 8 8.5 12 3.5zM9.5 14.5a2.5 2.5 0 0 0 2.5 2.5',
+  espejo: 'M12 3a5 6 0 1 0 .01 0M12 15v6M9 21h6',
+  coche: 'M2.5 15.5h19M4.5 15.5l2-5.5h11l2 5.5M4.5 15.5V18M19.5 15.5V18M8 15.5a1.3 1.3 0 1 0 .01 0M16 15.5a1.3 1.3 0 1 0 .01 0',
+  luna: 'M16 4a8 8 0 1 0 4 12.5A7 7 0 0 1 16 4zM6 5v2M5 6h2',
+  copa: 'M6 4.5h12l-6 8zM12 12.5V19M8.5 19h7M14 7h3',
+  taza: 'M5 10h11v3.5a5.5 5.5 0 0 1-11 0zM16 11h1.5a2 2 0 0 1 0 4.5H16M4 20.5h13M9 4.5c-1 1.5 1 2 0 3.5M12.5 4.5c-1 1.5 1 2 0 3.5',
+  olas: 'M3 8.5c3-3 5 3 9 0s6 3 9 0M3 13.5c3-3 5 3 9 0s6 3 9 0M3 18.5c3-3 5 3 9 0s6 3 9 0',
+};
+const paso = ([h, t, n, ic]) => `<div class="paso"><span class="ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="${ICO[ic]}"/></svg></span><div><span class="h">${h}</span><span class="t">${t}${n ? `<em>${n}</em>` : ''}</span></div></div>`;
+$('pasos').innerHTML = DIA1.map(x => x === 'FIESTA'
+  ? `<div class="fiesta">${[[8,12],[88,18],[14,76],[82,70],[50,6]].map(([x,y],i)=>`<svg class="ch" style="left:${x}%;top:${y}%;animation-delay:${i*.45}s" viewBox="0 0 16 16"><path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z" fill="#eadcb0"/></svg>`).join('')}<div class="caps">8:00 – 10:00 pm</div><div class="script">La Fiesta</div><div class="caps">${SARAY ? 'La celebración de tus quince años' : 'Celebración de sus quince años'}</div></div>`
+  : paso(x)).join('') + `<div class="script dia r">la mañana siguiente</div>` + DIA2.map(paso).join('');
+
+// ---------- Nombre letra a letra ----------
+$('nombre').innerHTML = [...'Saray'].map((c, i) => `<span style="transition-delay:${.25 + i * .14}s">${c}</span>`).join('');
+
+// ---------- Laurel ----------
+(function () {
+  let s = '';
+  for (const lado of [-1, 1]) for (let k = 0; k < 9; k++) {
+    const a = (90 + lado * (22 + k * 17)) * Math.PI / 180, x = 64 + 52 * Math.cos(a), y = 64 + 52 * Math.sin(a);
+    s += `<ellipse cx="${x}" cy="${y}" rx="9" ry="3.2" fill="#8b7649" transform="rotate(${a * 180 / Math.PI + 90 + lado * 38} ${x} ${y})"/>`;
+  }
+  $('cresta').insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 128 128" width="128" height="128">${s}</svg>`);
+})();
+
+// ---------- Papel verde con flores en relieve ----------
+(function () {
+  let seed = 15; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const W = 900, H = 1600; let d = '';
+  const flores = [];
+  for (let i = 0; i < 400 && flores.length < 30; i++) {
+    const R = 95 + rnd() * 120, x = rnd() * W, y = rnd() * H;
+    if (flores.every(f => Math.hypot(f.x - x, f.y - y) > (f.R + R) * .72)) flores.push({ x, y, R });
+  }
+  for (const f of flores) {
+    const anillos = 4, giro = rnd() * 6.28;
+    for (let k = 1; k <= anillos; k++) {
+      const r0 = f.R * (k - 1) / anillos * .92 + 8, r1 = f.R * k / anillos, n = 7 + k * 4;
+      for (let p = 0; p < n; p++) {
+        const a = giro + k * .4 + p * 6.283 / n, ancho = 6.283 / n * .46;
+        for (const j of [-1, -.5, 0, .5, 1]) {
+          const a0 = a + j * ancho * .25, a1 = a + j * ancho, am = a + j * ancho * 1.25;
+          d += `M${(f.x + r0 * Math.cos(a0)).toFixed(1)},${(f.y + r0 * Math.sin(a0)).toFixed(1)}Q${(f.x + (r0 + r1) / 2 * Math.cos(am)).toFixed(1)},${(f.y + (r0 + r1) / 2 * Math.sin(am)).toFixed(1)} ${(f.x + r1 * Math.cos(a1 - j * ancho * .55)).toFixed(1)},${(f.y + r1 * Math.sin(a1 - j * ancho * .55)).toFixed(1)}`;
+        }
+      }
+    }
+    for (let c = 0; c < 14; c++) { const a = c * 2.4, r = 1.4 * Math.sqrt(c) * 2; d += `M${(f.x + r * Math.cos(a) + 2).toFixed(1)},${(f.y + r * Math.sin(a)).toFixed(1)}a2,2 0 1 0 .1,0`; }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#4b5a3a"/><path d="${d}" fill="none" stroke="#2c3721" stroke-width="1.7" transform="translate(1.1,1.4)" opacity=".8"/><path d="${d}" fill="none" stroke="#a7ad82" stroke-width="1.1" opacity=".75" stroke-linecap="round"/></svg>`;
+  document.documentElement.style.setProperty('--pat', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+})();
+
+// ---------- Hotel grabado, esquinas y polvo dorado ----------
+function hotel(color, clase) {
+  let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const f = n => n.toFixed(1);
+  let A = 'M130,200V90H270V200M124,90H276M130,90L200,56L270,90M142,87L200,62L258,87M40,200V112H130M270,112H360V200M34,112H130M270,112H366M40,106L54,90H130M360,106L346,90H270M60,90V76H72V90M328,90V76H340V90M57,76H75M325,76H343M140,204H260M134,208H266M4,200H396';
+  let B = 'M190,200V162Q200,148 210,162V200M200,152V200M200,70a5,5 0 1 0 .1,0M40,106H130M270,106H360M130,100H270';
+  for (const x of [146, 172, 222, 248]) B += `M${x},96V200M${x + 6},96V200M${x - 2},96H${x + 8}M${x - 2},200H${x + 8}`;
+  for (const b of [40, 270]) for (let c = 0; c < 3; c++) for (let k = 0; k < 2; k++) {
+    const x = b + 12 + c * 26, y = 124 + k * 38;
+    B += `M${x},${y + 24}V${y + 6}Q${x + 7},${y - 2} ${x + 14},${y + 6}V${y + 24}ZM${x + 7},${y}V${y + 24}M${x},${y + 13}H${x + 14}`;
+  }
+  for (const x of [156, 182, 208, 234]) B += `M${x},128V112h10V128ZM${x + 5},112V128`;
+  let C = '';
+  for (let x = 43; x < 130; x += 6) C += `M${x},112V106M${x + 230},112V106`;
+  for (let i = 0; i < 10; i++) C += `M${58 + i * 7.5},92L${52 + i * 7.5},104M${342 - i * 7.5},92L${348 - i * 7.5},104`;
+  for (let i = 0; i < 7; i++) C += `M${160 + i * 13},86L${166 + i * 13},80`;
+  for (let i = 0; i < 9; i++) C += `M${20 + i * 42 + r() * 10},${f(206 + r() * 8)}h${f(14 + r() * 18)}`;
+  let T = '';
+  (function arbol(x, y, a, l, d) {
+    if (d === 0) { T += `M${f(x)},${f(y)}q3,-5 7,-1q-2,5 -7,1`; return; }
+    const x2 = x + l * Math.cos(a), y2 = y + l * Math.sin(a);
+    T += `M${f(x)},${f(y)}L${f(x2)},${f(y2)}`;
+    arbol(x2, y2, a - .3 - r() * .32, l * .74, d - 1);
+    arbol(x2, y2, a + .28 + r() * .32, l * .74, d - 1);
+    if (d > 3 && r() > .45) arbol(x2, y2, a + (r() - .5) * .3, l * .6, d - 2);
+    return arbol;
+  })(16, 200, -1.5, 44, 6)(384, 200, -1.64, 44, 6);
+  for (const x of [96, 304]) T += `M${x - 12},200q2,-14 12,-14q10,0 12,14M${x - 5},196q5,-6 10,0`;
+  const p = (d, w, dur, del) => `<path pathLength="1" d="${d}" stroke="${color}" stroke-width="${w}" style="transition-duration:${dur}s;transition-delay:${del}s"/>`;
+  return `<svg class="${clase}" viewBox="0 34 400 184">${p(A, 1.1, 2.6, .2)}${p(B, .8, 3.2, 1)}${p(C, .55, 2.6, 2.2)}${p(T, .6, 4, .6)}</svg>`;
+}
+$('hotelHero').innerHTML = hotel('#8b7649', 'dibh');
+$('hotelInv').innerHTML = hotel('#e2d7b8', 'dib');
+$('esquinas').innerHTML = ['a', 'b', 'c', 'd'].map(c => `<svg class="esq dibh ${c}" viewBox="0 0 92 92"><path pathLength="1" d="M4,90C4,50 14,22 44,12C64,5 82,14 78,30C75,42 58,42 58,31C58,24 66,22 70,26M12,4C34,6 52,2 66,6M4,58C16,44 32,40 40,46C48,52 44,64 35,62C29,61 29,53 34,52M22,20C28,30 26,40 18,44M30,14a3,3 0 1 0 .1,0"/></svg>`).join('');
+$('polvo').innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="left:${6 + (i * 37) % 88}%;animation-duration:${9 + (i * 5) % 8}s;animation-delay:${(i * 1.3) % 9}s;width:${3 + i % 3}px;height:${3 + i % 3}px"></i>`).join('');
+
+// ---------- Abrir el sobre ----------
+function abrir(rapido) {
+  const s = $('sobre');
+  if (rapido) s.style.display = 'none';
+  s.classList.add('abierto');
+  setTimeout(() => { document.body.classList.remove('cerrado'); $('hero').classList.add('listo'); }, rapido ? 0 : 3000);
+}
+$('sello').addEventListener('click', () => abrir(false));
+if (q.get('ver') === '1') abrir(true);
+if (q.get('previa')) document.querySelector('.toca').style.display='none';
+if (q.get('alto')) $('hero').style.minHeight = q.get('alto') + 'px';
+
+// ---------- Aparecer al hacer scroll ----------
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); } }), { threshold: .2, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.r,.paso,.fiesta,.dib').forEach(el => io.observe(el));
+const linea = $('linea'), trazo = $('trazo');
+addEventListener('scroll', () => {
+  const b = linea.getBoundingClientRect();
+  trazo.style.height = Math.max(0, Math.min(b.height, innerHeight * .72 - b.top)) + 'px';
+}, { passive: true });
+</script>
+</body>
+</html>
